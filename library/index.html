@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sound library</title>
+<style>
+:root{--bg:#0c2024;--row:#12302f;--ink:#fff3dc;--dim:#9fbcb0;--red:#ff4326;--line:#1f4644}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:20px 24px 12px;border-bottom:1px solid var(--line);z-index:1}h1{font-size:26px;margin:0 0 12px;font-weight:800}
+.bar{display:flex;gap:10px;flex-wrap:wrap}input,select{font:inherit;color:var(--ink);background:var(--row);border:1px solid var(--line);border-radius:8px;padding:9px 12px}input{flex:1;min-width:200px}:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#n{color:var(--dim);margin:10px 0 0;font-size:14px}ul{list-style:none;margin:0;padding:12px 24px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
+li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--row);border-radius:10px;padding:8px 12px 8px 8px;content-visibility:auto;contain-intrinsic-size:62px}li.on{box-shadow:inset 0 0 0 2px var(--red)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}.p{width:44px;height:44px;border-radius:8px;background:var(--line)}.on .p{background:var(--red)}.p svg{width:16px;fill:currentColor;display:block;margin:auto}
+b{display:block;font-weight:600;overflow-wrap:anywhere}small,small a{color:var(--dim);font-size:13px}.c{font-size:13px;color:var(--dim);padding:8px;border-radius:6px}.c:hover{color:var(--ink)}
+</style><header><h1>Sound library</h1><div class="bar"><input id="q" type="search" placeholder="Search: dry leaf, bee, drop…" aria-label="Search sounds"><select id="c" aria-label="Category"><option value="">All categories</option></select><select id="k" aria-label="Kind"><option value="">Hits and beds</option><option value="hit">Hits (short)</option><option value="bed">Beds (ambience)</option></select></div><p id="n" role="status"></p></header><ul id="l"></ul>
+<script src="catalog.js"></script><script>
+const $=i=>document.getElementById(i),A=new Audio(),N="C C♯ D D♯ E F F♯ G G♯ A A♯ B".split(" ");let on;
+for(const c of [...new Set(CATALOG.map(e=>e.category))]){const o=new Option(`${c} (${CATALOG.filter(e=>e.category===c).length})`,c);$("c").add(o)}
+const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},stop=()=>{A.pause();on?.classList.remove("on");on=null};A.onended=stop;
+function show(){const w=$("q").value.toLowerCase().split(/\s+/).filter(Boolean),r=CATALOG.filter(e=>(!$("c").value||e.category===$("c").value)&&(!$("k").value||e.kind===$("k").value)&&w.every(x=>(e.category+" "+e.title+" "+e.tags.join(" ")).toLowerCase().includes(x)));stop();$("n").textContent=r.length?`${r.length} sounds. Copy gives you the line to paste into sound.py.`:"No sounds match. Try a shorter word.";
+$("l").replaceChildren(...r.map(e=>{const p=el("button",{className:"p",ariaLabel:"Play "+e.title,innerHTML:'<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>'}),n=e.file.match(/-(\d{3})-/)[1],c=el("button",{className:"c",textContent:"Copy"}),a=el("a",{href:e.source,target:"_blank",rel:"noopener",textContent:e.by}),li=el("li",{},p,el("div",{},el("b",{textContent:e.title}),el("small",{},`${e.category} ${n} · ${e.dur.toFixed(1)} s${e.tuned>.85?" · "+N[Math.round(e.note)%12]+(Math.floor(Math.round(e.note)/12)-1):""} · `,a)),c);
+p.onclick=()=>{const same=on===li;stop();if(!same){A.src="sounds/"+e.file;A.play();on=li;li.classList.add("on")}};c.onclick=async()=>{try{await navigator.clipboard.writeText(`L.get("${e.category}", ${+n})`);c.textContent="Copied"}catch{c.textContent="Blocked"}setTimeout(()=>c.textContent="Copy",1200)};return li}))}
+$("q").oninput=$("c").onchange=$("k").onchange=show;show();
+</script></html>

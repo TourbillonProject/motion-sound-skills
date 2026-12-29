@@ -1,0 +1,16 @@
+{
+  "name": "motion-sound-skills",
+  "version": "0.1.0",
+  "description": "Eight skills for motion design and sound design in Claude Code, with a frame-exact renderer, a sound synthesizer and a review tool.",
+  "license": "MIT",
+  "keywords": [
+    "motion-design",
+    "sound-design",
+    "kinetic-typography",
+    "animation",
+    "video"
+  ],
+  "author": {
+    "name": "TourbillonProject"
+  }
+}

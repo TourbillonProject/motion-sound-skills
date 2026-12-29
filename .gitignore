@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.venv/
+*_parts/
+review/
+sheet*.png
+stills/
+examples/**/*.wav
+examples/the-line/*.mp4

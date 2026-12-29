@@ -1,0 +1,14 @@
+{
+  "name": "motion-sound-skills",
+  "owner": {
+    "name": "TourbillonProject"
+  },
+  "plugins": [
+    {
+      "name": "motion-sound-skills",
+      "source": "./",
+      "description": "Motion design and sound design skills for Claude Code, with their own renderer, synthesizer and review tool."
+    }
+  ],
+  "description": "Motion design and sound design skills for Claude Code, with a renderer, a sound engine and 1,455 free sounds."
+}
